@@ -26,6 +26,12 @@ export interface PayCoreEnv {
   VAULT_APP_SECRET: string;
   VAULT_WEBHOOK_SECRET: string;
 
+  // Lakoku (opsional: absennya secret TIDAK boleh menggagalkan validasi env
+  // untuk app lain — resolver menjaga null bila belum diset).
+  LAKOKU_APP_KEY_ID?: string;
+  LAKOKU_APP_SECRET?: string;
+  LAKOKU_WEBHOOK_SECRET?: string;
+
   PAYCORE_ADMIN_DEV_TOKEN?: string;
 
   MAYAR_API_KEY: string;
