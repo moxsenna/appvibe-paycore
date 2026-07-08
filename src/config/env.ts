@@ -17,6 +17,9 @@ const envSchema = z.object({
   VAULT_APP_KEY_ID: z.string().min(1),
   VAULT_APP_SECRET: z.string().min(8),
   VAULT_WEBHOOK_SECRET: z.string().min(8),
+  LAKOKU_APP_KEY_ID: z.string().optional(),
+  LAKOKU_APP_SECRET: z.string().optional(),
+  LAKOKU_WEBHOOK_SECRET: z.string().optional(),
   PAYCORE_ADMIN_DEV_TOKEN: z.string().optional(),
   MAYAR_API_KEY: z.string().min(1),
   MAYAR_BASE_URL: z.string().url(),
@@ -34,11 +37,13 @@ export function validateEnv(raw: PayCoreEnv): PayCoreEnv {
 export function resolveAppSecret(env: PayCoreEnv, keyId: string): string | null {
   if (keyId === env.NARRAZA_APP_KEY_ID) return env.NARRAZA_APP_SECRET;
   if (keyId === env.VAULT_APP_KEY_ID) return env.VAULT_APP_SECRET;
+  if (env.LAKOKU_APP_KEY_ID && keyId === env.LAKOKU_APP_KEY_ID) return env.LAKOKU_APP_SECRET ?? null;
   return null;
 }
 
 export function resolveWebhookSecret(env: PayCoreEnv, secretRef: string): string | null {
   if (secretRef === 'NARRAZA_WEBHOOK_SECRET') return env.NARRAZA_WEBHOOK_SECRET;
   if (secretRef === 'VAULT_WEBHOOK_SECRET') return env.VAULT_WEBHOOK_SECRET;
+  if (secretRef === 'LAKOKU_WEBHOOK_SECRET') return env.LAKOKU_WEBHOOK_SECRET ?? null;
   return null;
 }
